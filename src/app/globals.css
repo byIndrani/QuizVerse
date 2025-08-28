@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-nunito), Arial, Helvetica, sans-serif; /* Changed from Inter */
+  /* Grainy background effect */
+  position: relative; /* Needed for pseudo-element positioning */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.025; /* Faint grain */
+  z-index: -2; /* Behind orbs and content */
+  pointer-events: none;
+}
+
+
+@layer base {
+  :root {
+    /* These are fallback light theme values, dark theme is now default */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%; /* Default primary (blueish) */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 48, 96%, 57%; /* Default secondary (yellowish) */
+    --secondary-foreground: 24, 9.8%, 10%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%; /* Default accent */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* Chart colors (can be adjusted for dark theme if needed) */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    
+    /* Sidebar variables (can be adjusted for dark theme if needed) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 224 71% 4%; /* Very Dark Blue/Almost Black */
+    --foreground: 210 40% 98%; /* Light Gray for text */
+    
+    /* HSL values for card and popover backgrounds (alpha will be applied below) */
+    --card-bg-hsl: 224 30% 10%; 
+    --popover-bg-hsl: 224 30% 15%;
+
+    /* Apply translucency for glassmorphism */
+    --card: hsl(var(--card-bg-hsl) / 0.7); /* Card is 70% opaque */
+    --card-foreground: 210 40% 98%;
+    --popover: hsl(var(--popover-bg-hsl) / 0.85); /* Popover is 85% opaque */
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 226 76% 58%; /* Indigo Blue for primary buttons */
+    --primary-foreground: 210 40% 98%; /* Light text on indigo */
+    
+    --secondary: 48 96% 57%; /* Yellow for secondary buttons */
+    --secondary-foreground: 50 100% 5%; /* Dark text on yellow for contrast */
+    
+    --muted: 223 47% 11%; /* Darker Muted */
+    --muted-foreground: 210 40% 60%; /* Lighter Muted Foreground */
+    
+    --accent: 283 60% 65%; /* Vibrant Purple for accents (e.g., orbs, highlights) */
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 72% 51%; /* Darker Destructive Red */
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: hsl(217 33% 25% / 0.5); /* Subtle, semi-transparent border for dark theme */
+    --input: 217 33% 20%; /* Dark input background */
+    --input-foreground: 210 40% 98%; /* Light text in input */
+    --ring: 226 76% 68%; /* Lighter Indigo for ring */
+
+    --sidebar-background: hsl(224 71% 8% / 0.75); /* Sidebar also slightly translucent */
+    --sidebar-foreground: 210 40% 80%;
+    --sidebar-primary: 226 76% 58%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: hsl(224 30% 15% / 0.8);
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: hsl(217 33% 20% / 0.6);
+    --sidebar-ring: 226 76% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-nunito), sans-serif; /* Ensure Nunito is default */
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline; /* This will also be Nunito if headline font is set to Nunito */
+  }
+}
+
+/* Animated Orbs Styles */
+.orb-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1; /* Behind main content but above grainy BG */
+  pointer-events: none; /* Orbs should not be interactive */
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3; /* Faint orbs */
+  filter: blur(100px); /* Large blur effect */
+  will-change: transform; /* Performance hint for animation */
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%);
+  top: 10%;
+  left: 10%;
+  animation: moveOrb1 25s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, hsl(var(--accent) / 0.4) 0%, transparent 70%);
+  top: 50%;
+  left: 60%;
+  animation: moveOrb2 30s infinite alternate ease-in-out;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, hsl(var(--secondary) / 0.3) 0%, transparent 70%); /* Using secondary color for an orb */
+  top: 30%;
+  left: 80%;
+  animation: moveOrb3 20s infinite alternate ease-in-out;
+}
+
+@keyframes moveOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, 100px) scale(1.1); }
+  100% { transform: translate(-50px, -50px) scale(0.9); }
+}
+
+@keyframes moveOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-100px, -50px) scale(0.8); }
+  100% { transform: translate(50px, 80px) scale(1.2); }
+}
+
+@keyframes moveOrb3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, -60px) scale(1.15); }
+  100% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Ensure input fields in dark mode have light text */
+.dark input, .dark textarea, .dark select {
+  color: hsl(var(--input-foreground));
+}
+.dark input::placeholder, .dark textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Ensure ShadCN SelectTrigger and SelectItem text color is correct in dark mode */
+.dark [data-radix-select-trigger], .dark [data-radix-select-content] {
+  color: hsl(var(--foreground)); /* Ensure text in select trigger and content is light */
+}
+.dark [data-radix-select-item] {
+   color: hsl(var(--foreground)); /* Default item text */
+}
+.dark [data-radix-select-item][data-highlighted] {
+   color: hsl(var(--accent-foreground)); /* Text for highlighted item */
+   background-color: hsl(var(--accent) / 0.5); /* Background for highlighted item */
+}
